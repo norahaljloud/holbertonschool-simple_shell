@@ -71,19 +71,29 @@ int execute_command(char **args, char *name, char *line,
 {
 	pid_t pid;
 	int error;
+	char *path;
+
+	path = resolve_command(args[0], &error);
+	if (path == NULL)
+	{
+		report_error(name, args[0], number, interactive, error);
+		return (error == ENOENT || error == ENOTDIR ? 127 : 126);
+	}
 
 	pid = fork();
 	if (pid == -1)
 	{
 		perror(name);
+		free(path);
 		return (1);
 	}
 
 	if (pid == 0)
 	{
-		execve(args[0], args, environ);
+		execve(path, args, environ);
 		error = errno;
 		report_error(name, args[0], number, interactive, error);
+		free(path);
 		free(args);
 		free(line);
 
@@ -93,5 +103,6 @@ int execute_command(char **args, char *name, char *line,
 		_exit(126);
 	}
 
+	free(path);
 	return (wait_for_child(pid));
 }
