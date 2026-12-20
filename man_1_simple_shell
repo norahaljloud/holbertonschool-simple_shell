@@ -1,0 +1,28 @@
+.TH SIMPLE_SHELL 1
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+Simple Shell is a UNIX command interpreter written in C.
+It is designed to execute commands in interactive and
+non-interactive modes.
+.SH USAGE
+Interactive mode:
+.PP
+.nf
+./hsh
+.fi
+.PP
+Non-interactive mode:
+.PP
+.nf
+echo "/bin/ls" | ./hsh
+.fi
+.SH SEE ALSO
+.BR sh (1),
+.BR fork (2),
+.BR execve (2),
+.BR waitpid (2)
+.SH AUTHORS
+Norah Aljaloud and Suliman Alnuais.
