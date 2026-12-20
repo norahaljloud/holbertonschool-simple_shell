@@ -21,4 +21,6 @@ int execute_line(char *line, char *name, unsigned long number,
 
 char *resolve_command(const char *name, int *error);
 
+int print_environment(void);
+
 #endif

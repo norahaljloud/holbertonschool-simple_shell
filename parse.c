@@ -109,7 +109,11 @@ int execute_line(char *line, char *name, unsigned long number,
 		exit(status);
 	}
 
-	if (args[0] != NULL)
+	if (args[0] != NULL &&
+	    args[0][0] == 'e' && args[0][1] == 'n' &&
+	    args[0][2] == 'v' && args[0][3] == '\0')
+		status = print_environment();
+	else if (args[0] != NULL)
 		status = execute_command(args, name, line,
 					 number, interactive);
 
