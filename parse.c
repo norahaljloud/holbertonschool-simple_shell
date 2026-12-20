@@ -1,6 +1,44 @@
 #include "shell.h"
 
 /**
+ * is_separator - Checks whether a character is whitespace
+ * @c: Character to check
+ *
+ * Return: 1 if whitespace, otherwise 0
+ */
+static int is_separator(char c)
+{
+	return (c == ' ' || c == '\t' || c == '\n' || c == '\r');
+}
+
+/**
+ * count_words - Counts arguments in an input line
+ * @line: Input line
+ *
+ * Return: Number of arguments
+ */
+static size_t count_words(char *line)
+{
+	size_t count = 0;
+
+	while (*line != '\0')
+	{
+		while (is_separator(*line))
+			line++;
+
+		if (*line == '\0')
+			break;
+
+		count++;
+
+		while (*line != '\0' && !is_separator(*line))
+			line++;
+	}
+
+	return (count);
+}
+
+/**
  * split_command - Splits an input line into arguments
  * @line: Input line
  *
@@ -8,31 +46,30 @@
  */
 static char **split_command(char *line)
 {
-	char **args, *cursor, *token;
-	size_t count = 0, i = 0;
+	char **args;
+	size_t count, i = 0;
 
-	cursor = line;
-
-	while (*cursor != '\0')
-	{
-		cursor += strspn(cursor, " \t\r\n");
-		if (*cursor == '\0')
-			break;
-
-		count++;
-		cursor += strcspn(cursor, " \t\r\n");
-	}
+	count = count_words(line);
 
 	args = malloc(sizeof(char *) * (count + 1));
 	if (args == NULL)
 		return (NULL);
 
-	token = strtok(line, " \t\r\n");
-
-	while (token != NULL)
+	while (*line != '\0')
 	{
-		args[i++] = token;
-		token = strtok(NULL, " \t\r\n");
+		while (is_separator(*line))
+		{
+			*line = '\0';
+			line++;
+		}
+
+		if (*line == '\0')
+			break;
+
+		args[i++] = line;
+
+		while (*line != '\0' && !is_separator(*line))
+			line++;
 	}
 
 	args[i] = NULL;
