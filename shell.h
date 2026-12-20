@@ -11,8 +11,11 @@
 
 extern char **environ;
 
-int execute_command(char *command, char *name, char *line,
+int execute_command(char **args, char *name, char *line,
 		    unsigned long number, int interactive);
 int wait_for_child(pid_t pid);
+
+int execute_line(char *line, char *name, unsigned long number,
+		 int interactive, int status);
 
 #endif

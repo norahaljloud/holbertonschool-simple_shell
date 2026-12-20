@@ -58,7 +58,7 @@ int wait_for_child(pid_t pid)
 
 /**
  * execute_command - Executes a single command
- * @command: Command to execute
+ * @args: NULL-terminated command argument array
  * @name: Name of the shell
  * @line: Dynamically allocated input line
  * @number: Current input line number
@@ -66,15 +66,11 @@ int wait_for_child(pid_t pid)
  *
  * Return: Command exit status
  */
-int execute_command(char *command, char *name, char *line,
+int execute_command(char **args, char *name, char *line,
 		    unsigned long number, int interactive)
 {
 	pid_t pid;
-	char *args[2];
 	int error;
-
-	args[0] = command;
-	args[1] = NULL;
 
 	pid = fork();
 	if (pid == -1)
@@ -85,9 +81,10 @@ int execute_command(char *command, char *name, char *line,
 
 	if (pid == 0)
 	{
-		execve(command, args, environ);
+		execve(args[0], args, environ);
 		error = errno;
-		report_error(name, command, number, interactive, error);
+		report_error(name, args[0], number, interactive, error);
+		free(args);
 		free(line);
 
 		if (error == ENOENT || error == ENOTDIR)

@@ -9,7 +9,7 @@
  */
 int main(int argc, char **argv)
 {
-	char *line = NULL, *command;
+	char *line = NULL;
 	size_t capacity = 0;
 	int interactive, status = 0;
 	unsigned long number = 0;
@@ -36,11 +36,8 @@ int main(int argc, char **argv)
 		}
 
 		number++;
-		command = strtok(line, " \t\r\n");
-
-		if (command != NULL)
-			status = execute_command(command, argv[0], line,
-						 number, interactive);
+		status = execute_line(line, argv[0], number,
+				      interactive, status);
 	}
 
 	free(line);
