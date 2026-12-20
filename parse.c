@@ -99,6 +99,16 @@ int execute_line(char *line, char *name, unsigned long number,
 		return (1);
 	}
 
+	if (args[0] != NULL &&
+	    args[0][0] == 'e' && args[0][1] == 'x' &&
+	    args[0][2] == 'i' && args[0][3] == 't' &&
+	    args[0][4] == '\0')
+	{
+		free(args);
+		free(line);
+		exit(status);
+	}
+
 	if (args[0] != NULL)
 		status = execute_command(args, name, line,
 					 number, interactive);
